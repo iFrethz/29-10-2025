@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipo</title>
+    <style>
+        .tarjeta {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+        }
+        .tarjeta img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+        #equipo-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Nuestro Equipo</h1>
+    <div id="equipo-container">
+    </div>
+
+    <script>
+        fetch('api-equipo.php')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('equipo-container');
+
+                data.forEach(miembro => {
+                    const tarjeta = document.createElement('div');
+                    tarjeta.className = 'tarjeta';
+                    
+                    const img = document.createElement('img');
+                    img.src = miembro.url_foto;
+                    img.alt = miembro.nombre_completo;
+
+                    const nombre = document.createElement('h3');
+                    nombre.textContent = miembro.nombre_completo;
+
+                    const cargo = document.createElement('p');
+                    cargo.textContent = miembro.cargo;
+
+                    tarjeta.appendChild(img);
+                    tarjeta.appendChild(nombre);
+                    tarjeta.appendChild(cargo);
+                    container.appendChild(tarjeta);
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('equipo-container').innerHTML = '<p>Error al cargar el equipo.</p>';
+            });
+    </script>
+</body>
+</html>
